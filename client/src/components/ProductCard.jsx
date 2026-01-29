@@ -27,9 +27,9 @@ const ProductCard = ({product}) => {
     }
 
     return (
-        <div onClick={() => handleOnClick(product.id)} className="flex flex-col w-full max-w-75 bg-white rounded-lg border border-gray-200 p-4">
+        <div className="flex flex-col w-full max-w-75 bg-white rounded-lg border border-gray-200 p-4">
 
-            <div className="flex h-48 w-full items-center justify-center mb-4 bg-white">
+            <div onClick={() => handleOnClick(product.id)} className="flex h-48 w-full items-center justify-center mb-4 bg-white">
                 <img
                     src={product.image}
                     alt={product.title}

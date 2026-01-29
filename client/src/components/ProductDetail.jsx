@@ -5,20 +5,23 @@ import {useEffect} from "react";
 
 const ProductDetail = () => {
     const { id } = useParams();
-    const { getProductById, currentProduct, loading, error } = useProductsContext();
+    const { getProductById, currentProduct, clearCurrentProduct, loading, error } = useProductsContext();
     const { cartItems, addToCart, removeFromCart, updateQty } = useCart();
 
     const cartItem = cartItems.find((item) => item.id === currentProduct.id);
     const quantity = cartItem ? cartItem.qty : 0;
 
-    if (loading) return <div>Loading...</div>;
-    if (error) return <div>Error: {error.message}</div>;
-
     useEffect(() => {
         getProductById(id);
+
+        return () => {
+            clearCurrentProduct();
+        }
     }, [id])
 
-    if (!currentProduct) return <div>No products with this id</div>
+    if (loading) return <div className="flex items-center justify-center text-lg h-screen">Loading...</div>;
+    if (error) return <div >Error: {error.message}</div>;
+    if (!currentProduct) return <div className="flex items-center justify-center text-lg h-screen">No products with this id</div>
 
     return (
         <div className="max-w-6xl mx-auto p-6">

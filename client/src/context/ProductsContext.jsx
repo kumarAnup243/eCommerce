@@ -11,6 +11,8 @@ export const ProductsProvider = ({ children }) => {
 
     const loadProducts = async () => {
         try {
+            setError(null);
+            setLoading(true)
             const fetchedProducts = await fetchProducts();
             setProducts(fetchedProducts);
         } catch (error) {
@@ -20,8 +22,16 @@ export const ProductsProvider = ({ children }) => {
         }
     }
 
+    const clearCurrentProduct = () => {
+        setCurrentProduct(null);
+    }
+
     const getProductById = async (id) => {
         try {
+            setError(null);
+            setLoading(true);
+            setCurrentProduct(null);
+
             const product = await fetchProductById(id);
             setCurrentProduct(product);
         } catch (error) {
@@ -35,7 +45,7 @@ export const ProductsProvider = ({ children }) => {
         loadProducts();
     }, [])
 
-    const value = useMemo(() => ({ products, loading, error, getProductById, currentProduct }), [products, loading, error, currentProduct]);
+    const value = useMemo(() => ({ products, loading, error, getProductById, currentProduct, clearCurrentProduct }), [products, loading, error, currentProduct]);
 
     return (
         <ProductsContext.Provider value={value}>
